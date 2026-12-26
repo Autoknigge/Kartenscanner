@@ -198,8 +198,10 @@ class MainActivity : AppCompatActivity() {
     private fun showHome() {
         onHome = true
         val col = page()
-        col.addView(tv("Karten-Scanner", 28f, GOLD, true), lp(6))
-        col.addView(tv("Visitenkarten einlesen, Kontakte speichern, QR-Codes tauschen", 14f, DIM), lp(4, 14))
+        col.addView(ImageView(this).apply {
+            setImageResource(R.drawable.querlogo); adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "Karten-Scanner"
+        }, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(14) })
         col.addView(button("📷  Visitenkarte fotografieren", true) { takeCardPhoto() }, lp(10))
         col.addView(button("🖼  Foto aus der Galerie") { pickPhoto.launch("image/*") }, lp(10))
         col.addView(button("📲  QR-Code scannen") { scanQr() }, lp(10))
