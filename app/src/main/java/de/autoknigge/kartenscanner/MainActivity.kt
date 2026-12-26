@@ -64,6 +64,7 @@ class MainActivity : AppCompatActivity() {
     private var pendingInter = false
     private var photoUri: Uri? = null
     private var btnCount = 0
+    private val adLink by lazy { linkText("Werbe-Einstellungen") { } }
 
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val u = photoUri
@@ -94,7 +95,7 @@ class MainActivity : AppCompatActivity() {
         adBox = FrameLayout(this).apply { setBackgroundResource(R.drawable.bg_ad) }
         root.addView(adBox, LinearLayout.LayoutParams(MATCH, dp(56)))
         setContentView(root)
-        adManager = AdManager(this, adBox, null)
+        adManager = AdManager(this, adBox, adLink)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (onHome) finish() else showHome()
@@ -183,6 +184,8 @@ class MainActivity : AppCompatActivity() {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         row.addView(linkText("Eine Idee von autoknigge.de") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://autoknigge.de"))) })
         row.addView(linkText("Datenschutz") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://autoknigge.de/kartenscanner/datenschutz.html"))) })
+        (adLink.parent as? ViewGroup)?.removeView(adLink)
+        row.addView(adLink)
         col.addView(row, lp(6))
     }
 
