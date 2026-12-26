@@ -37,3 +37,17 @@ if shots:
         hoch("phoneScreenshots", p); print("Screenshot:", p)
 svc.edits().commit(packageName=pkg, editId=edit).execute()
 print("Store-Eintrag gespeichert.")
+
+# Kontrolle: Welche Sprachen und Bilder hat der Eintrag jetzt?
+edit2 = svc.edits().insert(packageName=pkg, body={}).execute()["id"]
+for l in svc.edits().listings().list(packageName=pkg, editId=edit2).execute().get("listings", []):
+    print("Sprache im Eintrag:", l["language"], "|", l.get("title"))
+    for typ in ("icon", "featureGraphic", "phoneScreenshots"):
+        imgs = svc.edits().images().list(packageName=pkg, editId=edit2, language=l["language"], imageType=typ).execute().get("images", [])
+        print("  ", typ, len(imgs))
+try:
+    det = svc.edits().details().get(packageName=pkg, editId=edit2).execute()
+    print("Standardsprache:", det.get("defaultLanguage"), "| Kontakt:", bool(det.get("contactEmail")))
+except Exception as e:
+    print("details:", e)
+svc.edits().delete(packageName=pkg, editId=edit2).execute()
