@@ -1,0 +1,65 @@
+STORE-TEXTE FÜR DIE PLAY CONSOLE – Karten-Scanner
+Paketname: de.autoknigge.kartenscanner
+Stand: 26. Dezember 2026
+================================================================
+
+APP-NAME (max. 30 Zeichen)
+Karten-Scanner: Kontakt und QR
+
+KURZBESCHREIBUNG (max. 80 Zeichen)
+Visitenkarte fotografieren, Kontakt speichern, QR-Codes lesen und teilen.
+
+AUSFÜHRLICHE BESCHREIBUNG (max. 4000 Zeichen)
+Du bekommst eine Visitenkarte und willst nicht alles abtippen? Mit dem Karten-Scanner fotografierst du die Karte, die App erkennt den Text, und der Kontakt ist in Sekunden in deinem Telefonbuch. Alles läuft auf deinem Handy, ohne Konto und ohne Anmeldung.
+
+SO FUNKTIONIERT ES
+• Visitenkarte fotografieren oder ein Foto aus der Galerie wählen
+• Die App sortiert die Angaben in Felder: Name, Firma, Position, Mobil, Telefon, E-Mail, Webseite und Adresse
+• Du prüfst die Felder, korrigierst bei Bedarf und tippst auf „In Kontakte speichern“
+• Die Kontakte-App öffnet sich mit allen Angaben, du bestätigst nur noch
+
+QR-CODES LESEN UND ERZEUGEN
+• QR-Code mit Kontaktdaten (vCard oder MeCard) einer anderen Person scannen und den Kontakt mit einem Tipp speichern
+• Deine eigenen Kontaktdaten einmal eintragen, und die App zeigt deinen persönlichen QR-Code groß auf dem Bildschirm. Die andere Person scannt ihn und hat deine Daten
+• QR-Code als Bild oder Kontakt als Datei (.vcf) teilen, zum Beispiel per Messenger oder E-Mail
+• Aus jedem erkannten Kontakt lässt sich ebenfalls ein QR-Code erzeugen
+
+PRAKTISCH
+• Telefonnummern werden aufgeräumt: Bindestriche, Schrägstriche und Klammern werden zu Leerzeichen, aus 0049 wird +49
+• Der erkannte Rohtext lässt sich ansehen, falls etwas nicht stimmt
+• Kontakte auch von Hand eingeben
+• Die Texterkennung läuft auf dem Gerät. Fotos und Kontakte werden nicht an einen Server geschickt
+
+HINWEIS
+Die Texterkennung kann sich bei verspielten Schriften oder Logos irren. Bitte prüfe die Felder vor dem Speichern.
+
+Die App ist kostenlos und enthält Werbung (Google AdMob). Eine Idee von autoknigge.de
+
+VERSIONSHINWEISE
+Erste Version: Visitenkarten fotografieren und als Kontakt speichern, QR-Codes lesen, eigenen QR-Code erzeugen und teilen.
+
+================================================================
+KATEGORIE: Tools (oder Produktivität)
+KONTAKT-E-MAIL: krekler@gmail.com
+DATENSCHUTZERKLÄRUNG: https://autoknigge.de/kartenscanner/datenschutz.html
+
+DATENSICHERHEIT (Play Console)
+Daten erhoben oder weitergegeben: Ja, durch die Werbung (Google AdMob)
+Alle Daten bei der Übertragung verschlüsselt: Ja
+Nutzer können Löschung verlangen: Nein, die App speichert keine Daten bei mir. Die eigenen Daten löscht man in der App oder durch Deinstallation.
+
+Erhobene Daten (nur durch AdMob, werden mit Google geteilt, Zweck: Werbung/Marketing):
+ • Geräte- oder andere IDs (Werbe-ID)
+ • Ungefährer Standort (IP-Adresse)
+ • App-Aktivität: App-Interaktionen (Anzeige angezeigt oder angetippt)
+ • App-Informationen und Leistung: Diagnosedaten
+Nicht erhoben von mir: Name, E-Mail, Adresse, Fotos, Dateien, Kontakte, genauer Standort, Zahlungsdaten.
+Visitenkarten-Fotos, Kontakte und der eigene QR-Code bleiben auf dem Gerät und werden nicht übertragen. Die Texterkennung läuft auf dem Gerät. Der QR-Scanner ist ein Bauteil der Google Play-Dienste.
+
+Weitere Angaben: Enthält Werbung: Ja. Zielgruppe: nicht für Kinder. Teilen von Benutzerinhalten: Nein. Standort mit anderen teilen: Nein.
+
+================================================================
+GRAFIKEN
+App-Icon 512 x 512: Datei store/icon-512.png
+Feature-Grafik 1024 x 500: Datei store/feature-1024x500.png
+Screenshots: mindestens 2, besser 4 bis 8 vom Handy (Startseite, erkannte Karte mit Feldern, QR-Code, Kontakte-App mit ausgefüllten Feldern). Ablegen in store/screenshots/ (PNG oder JPG).
