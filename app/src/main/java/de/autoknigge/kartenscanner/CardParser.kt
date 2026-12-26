@@ -19,7 +19,7 @@ object CardParser {
 
     fun digits(s: String) = s.count { it.isDigit() }
 
-    private fun normPhone(s: String): String = s.trim().replace(Regex("""\s+"""), " ").trimEnd('-', '.', '/', ' ')
+    private fun normPhone(s: String): String = cleanPhone(s)
 
     private fun isMobile(p: String): Boolean {
         val d = p.filter { it.isDigit() || it == '+' }

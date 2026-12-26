@@ -63,7 +63,7 @@ object VCard {
                 "FN" -> fn = unesc(value)
                 "ORG" -> c = c.copy(company = split(value, ';').joinToString(", ") { unesc(it) }.trim(',', ' '))
                 "TITLE" -> c = c.copy(title = unesc(value))
-                "TEL" -> c = if (cell) { if (c.mobile.isEmpty()) c.copy(mobile = value.trim()) else c } else if (c.phone.isEmpty()) c.copy(phone = value.trim()) else if (c.mobile.isEmpty()) c.copy(mobile = value.trim()) else c
+                "TEL" -> c = if (cell) { if (c.mobile.isEmpty()) c.copy(mobile = cleanPhone(value)) else c } else if (c.phone.isEmpty()) c.copy(phone = cleanPhone(value)) else if (c.mobile.isEmpty()) c.copy(mobile = cleanPhone(value)) else c
                 "EMAIL" -> if (c.email.isEmpty()) c = c.copy(email = value.trim())
                 "URL" -> if (c.web.isEmpty()) c = c.copy(web = value.trim())
                 "ADR" -> { val p = split(value, ';'); c = c.copy(street = unesc(p.getOrElse(2) { "" }), city = unesc(p.getOrElse(3) { "" }), zip = unesc(p.getOrElse(5) { "" }), country = unesc(p.getOrElse(6) { "" })) }
@@ -90,6 +90,6 @@ object VCard {
                 "ADR" -> { val p = split(v, ','); c = c.copy(street = unesc(p.getOrElse(2) { "" }), city = unesc(p.getOrElse(3) { "" }), zip = unesc(p.getOrElse(5) { "" }), country = unesc(p.getOrElse(6) { "" })) }
             }
         }
-        return if (c.isEmpty) null else c
+        return if (c.isEmpty) null else c.copy(mobile = cleanPhone(c.mobile), phone = cleanPhone(c.phone))
     }
 }

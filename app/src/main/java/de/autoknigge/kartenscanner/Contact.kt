@@ -1,5 +1,18 @@
 package de.autoknigge.kartenscanner
 
+/**
+ * Telefonnummer vereinheitlichen: Außer dem „+“ vor der Landesvorwahl werden alle Trennzeichen
+ * (- / . ( ) usw.) zu Leerzeichen, „(0)“ entfällt, mehrfache Leerzeichen werden zu einem.
+ */
+fun cleanPhone(s: String): String {
+    val t = s.trim().replace("(0)", " ")
+    val plus = t.startsWith("+")
+    val body = t.filter { it.isDigit() || it == ' ' || it == '-' || it == '/' || it == '.' || it == '(' || it == ')' || it == '\u2013' || it == '\u2212' || it == '\u00A0' }
+        .map { if (it.isDigit()) it else ' ' }.joinToString("")
+    val out = body.trim().replace(Regex("""\s+"""), " ")
+    return if (plus) "+$out" else out
+}
+
 /** Kontaktdaten einer Visitenkarte. Alle Felder sind Text, leer = nicht vorhanden. */
 data class Contact(
     val first: String = "",
