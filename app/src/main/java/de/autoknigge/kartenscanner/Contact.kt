@@ -6,10 +6,11 @@ package de.autoknigge.kartenscanner
  */
 fun cleanPhone(s: String): String {
     val t = s.trim().replace("(0)", " ")
-    val plus = t.startsWith("+")
+    val plus = t.startsWith("+") || (t.startsWith("00") && !t.startsWith("000"))
     val body = t.filter { it.isDigit() || it == ' ' || it == '-' || it == '/' || it == '.' || it == '(' || it == ')' || it == '\u2013' || it == '\u2212' || it == '\u00A0' }
         .map { if (it.isDigit()) it else ' ' }.joinToString("")
-    val out = body.trim().replace(Regex("""\s+"""), " ")
+    var out = body.trim().replace(Regex("""\s+"""), " ")
+    if (!t.startsWith("+") && plus) out = out.removePrefix("00").trim() // 0049 … wird +49 …
     return if (plus) "+$out" else out
 }
 
