@@ -198,10 +198,15 @@ class MainActivity : AppCompatActivity() {
     private fun showHome() {
         onHome = true
         val col = page()
-        col.addView(ImageView(this).apply {
+        val logo = FrameLayout(this)
+        logo.addView(ImageView(this).apply {
             setImageResource(R.drawable.querlogo); adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER
             contentDescription = "Karten-Scanner"
-        }, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(14) })
+        }, FrameLayout.LayoutParams(MATCH, WRAP))
+        // Versionsnummer (3-stellig) unten links im Logo
+        logo.addView(tv(BuildConfig.VERSION_NAME.substringAfterLast('.').takeLast(3), 12f, GOLD, true).apply { setShadowLayer(4f, 0f, 0f, Color.BLACK) },
+            FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.START).apply { bottomMargin = dp(12); leftMargin = dp(22) })
+        col.addView(logo, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(14) })
         col.addView(button("📷  Visitenkarte fotografieren", true) { takeCardPhoto() }, lp(10))
         col.addView(button("🖼  Foto aus der Galerie") { pickPhoto.launch("image/*") }, lp(10))
         col.addView(button("📲  QR-Code scannen") { scanQr() }, lp(10))
