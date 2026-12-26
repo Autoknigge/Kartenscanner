@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Kartenscanner" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_screen</item>
+        <item name="android:textColor">#F8E7A4</item>
+        <item name="colorAccent">@color/gold</item>
+        <item name="colorPrimary">@color/tanne</item>
+        <item name="colorPrimaryDark">@color/tanne_dunkel</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="alertDialogTheme">@style/Kartenscanner.Dialog</item>
+    </style>
+
+    <!-- Einheitliches Aussehen aller Fenster: dunkle Karte mit Goldrahmen, goldene Knöpfe -->
+    <style name="Kartenscanner.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:textColorPrimary">#F3EBCB</item>
+        <item name="android:textColorSecondary">#A9B8AE</item>
+        <item name="android:textColor">#F3EBCB</item>
+        <item name="colorAccent">@color/gold</item>
+        <item name="buttonBarButtonStyle">@style/Kartenscanner.DialogButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Kartenscanner.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Kartenscanner.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Kartenscanner.DialogButton</item>
+    </style>
+    <style name="Kartenscanner.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">#D4AF37</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>
