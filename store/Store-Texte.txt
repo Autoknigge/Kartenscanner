@@ -39,7 +39,7 @@ VERSIONSHINWEISE
 Erste Version: Visitenkarten fotografieren und als Kontakt speichern, QR-Codes lesen, eigenen QR-Code erzeugen und teilen.
 
 ================================================================
-KATEGORIE: Tools (oder Produktivität)
+KATEGORIE: Effizienz (so heißt die Kategorie in der Play Console)
 KONTAKT-E-MAIL: krekler@gmail.com
 DATENSCHUTZERKLÄRUNG: https://autoknigge.de/kartenscanner/datenschutz.html
 

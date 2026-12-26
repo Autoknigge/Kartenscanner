@@ -184,9 +184,9 @@ class MainActivity : AppCompatActivity() {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         row.addView(linkText("Eine Idee von autoknigge.de") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://autoknigge.de"))) })
         row.addView(linkText("Datenschutz") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://autoknigge.de/kartenscanner/datenschutz.html"))) })
-        (adLink.parent as? ViewGroup)?.removeView(adLink)
-        row.addView(adLink)
         col.addView(row, lp(6))
+        (adLink.parent as? ViewGroup)?.removeView(adLink)
+        col.addView(adLink.apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(MATCH, WRAP))
     }
 
     // ---------- Foto und Texterkennung ----------
