@@ -102,6 +102,31 @@ class MainActivity : AppCompatActivity() {
             }
         })
         showHome()
+        handleShared(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShared(intent)
+    }
+
+    /** Kontakt, der aus der Kontakte-App (oder einer anderen App) geteilt wurde: direkt als QR-Code zeigen. */
+    private fun handleShared(i: Intent?) {
+        if (i == null) return
+        val uri: Uri? = when (i.action) {
+            Intent.ACTION_SEND -> if (android.os.Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else @Suppress("DEPRECATION") i.getParcelableExtra(Intent.EXTRA_STREAM)
+            Intent.ACTION_VIEW -> i.data
+            else -> null
+        }
+        if (uri == null) return
+        i.action = null // nur einmal verarbeiten (z. B. nach Drehen oder Zurückkehren)
+        val raw = try { contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) } } catch (e: Exception) { null }
+        val head = raw?.substringBefore("END:VCARD", raw)?.let { if (raw.contains("END:VCARD")) it + "END:VCARD" else it }
+        val c = head?.let { VCard.parse(it) }
+        if (c == null) { toast("In dieser Datei wurde kein Kontakt gefunden."); return }
+        val name = c.fullName.ifBlank { c.company }
+        showQr(c, name, { showEdit(c, "Geteilter Kontakt", null) })
     }
 
     override fun onResume() {
