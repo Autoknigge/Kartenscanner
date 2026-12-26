@@ -32,9 +32,6 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -205,17 +202,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun readCard(uri: Uri) {
         toast("Text wird gelesen …")
-        try {
-            val image = InputImage.fromFilePath(this, uri)
-            TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(image)
-                .addOnSuccessListener { t ->
-                    val raw = t.text
-                    if (raw.isBlank()) { toast("Auf dem Foto wurde kein Text erkannt. Versuche es mit mehr Licht und weniger Schatten."); return@addOnSuccessListener }
-                    showEdit(CardParser.parse(raw), "Erkannte Visitenkarte", raw)
-                }
-                .addOnFailureListener { toast("Der Text konnte nicht gelesen werden.") }
-        } catch (e: Exception) {
-            toast("Das Foto konnte nicht geöffnet werden.")
+        CardScan.read(this, uri) { raw ->
+            when {
+                raw == null -> toast("Das Foto konnte nicht geöffnet werden.")
+                raw.isBlank() -> toast("Auf dem Foto wurde kein Text erkannt. Versuche es mit mehr Licht und weniger Schatten.")
+                else -> showEdit(CardParser.parse(raw), "Erkannte Visitenkarte", raw)
+            }
         }
     }
 
