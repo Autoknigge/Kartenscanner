@@ -236,9 +236,9 @@ class MainActivity : AppCompatActivity() {
         val country = field(col, "Land (leer = Deutschland)", c.country, cap)
         val note = field(col, "Notiz", c.note, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
 
-        fun read() = Contact(first.text.toString().trim(), last.text.toString().trim(), company.text.toString().trim(), titleE.text.toString().trim(),
+        fun read() = Contact(niceCase(first.text.toString().trim()), niceCase(last.text.toString().trim()), niceCase(company.text.toString().trim()), niceCase(titleE.text.toString().trim()),
             cleanPhone(mobile.text.toString()), cleanPhone(phone.text.toString()), mail.text.toString().trim(), web.text.toString().trim(),
-            street.text.toString().trim(), zip.text.toString().trim(), city.text.toString().trim(), country.text.toString().trim(), note.text.toString().trim())
+            niceCase(street.text.toString().trim()), zip.text.toString().trim(), niceCase(city.text.toString().trim()), country.text.toString().trim(), note.text.toString().trim())
 
         if (mine) {
             col.addView(button("Speichern und QR-Code zeigen", true) {

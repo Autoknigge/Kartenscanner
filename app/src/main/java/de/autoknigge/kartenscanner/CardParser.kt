@@ -99,7 +99,7 @@ object CardParser {
         for (i in rest) if (!used[i] && title.isEmpty() && TITLEWORD.containsMatchIn(lines[i]) && lines[i].length < 60) { title = lines[i]; used[i] = true }
         if (company.isEmpty()) for (i in rest) if (!used[i] && digits(lines[i]) == 0 && lines[i].length in 3..50) { company = lines[i]; used[i] = true; break }
         val note = rest.filter { !used[it] }.joinToString("\n") { lines[it] }.take(300)
-        return Contact(first = first, last = last, company = company, title = title, mobile = mobile, phone = phone, email = email, web = web,
-            street = street, zip = zip, city = city, country = "", note = note)
+        return Contact(first = niceCase(first), last = niceCase(last), company = niceCase(company), title = niceCase(title), mobile = mobile, phone = phone, email = email, web = web,
+            street = niceCase(street), zip = zip, city = niceCase(city), country = "", note = note)
     }
 }

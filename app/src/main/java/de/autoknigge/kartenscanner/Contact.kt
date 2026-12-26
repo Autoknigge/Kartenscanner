@@ -14,6 +14,20 @@ fun cleanPhone(s: String): String {
     return if (plus) "+$out" else out
 }
 
+private val ABK = mapOf("GMBH" to "GmbH", "MBH" to "mbH", "UG" to "UG", "AG" to "AG", "KG" to "KG", "OHG" to "OHG", "GBR" to "GbR", "SE" to "SE",
+    "EV" to "e.V.", "E.V." to "e.V.", "E.K." to "e.K.", "EK" to "e.K.", "CO." to "Co.", "KGAA" to "KGaA", "IT" to "IT", "EDV" to "EDV")
+
+/**
+ * Wörter, die nur aus Großbuchstaben bestehen, werden üblich geschrieben (Erster Buchstabe groß, Rest klein),
+ * auch nach Bindestrich oder Apostroph. Gemischt geschriebenes (z. B. „McDonald“, „iPhone“) bleibt unverändert.
+ */
+fun niceCase(s: String): String = s.split(" ").joinToString(" ") { w ->
+    val letters = w.filter { it.isLetter() }
+    if (letters.length < 2 || letters.any { it.isLowerCase() }) w
+    else ABK[w.uppercase().trim(',', ';')]?.let { a -> if (w.endsWith(",")) "$a," else a }
+        ?: buildString { var up = true; for (ch in w) { append(if (ch.isLetter()) (if (up) ch.uppercaseChar() else ch.lowercaseChar()) else ch); up = !ch.isLetter() && (ch == '-' || ch == '\'' || ch == '/' || ch == '(') } }
+}
+
 /** Kontaktdaten einer Visitenkarte. Alle Felder sind Text, leer = nicht vorhanden. */
 data class Contact(
     val first: String = "",
