@@ -212,6 +212,9 @@ class MainActivity : AppCompatActivity() {
         col.addView(button("📲  QR-Code scannen") { scanQr() }, lp(10))
         col.addView(button("🪪  Mein QR-Code") { showMyQr() }, lp(10))
         col.addView(button("✍️  Kontakt von Hand eingeben") { showEdit(Contact(), "Neuer Kontakt", null) }, lp(10))
+        val adSlot = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        col.addView(adSlot, lp(16))
+        adManager.loadNative(adSlot, GOLD, INK, PANEL)
         col.addView(tv("Alles läuft auf deinem Handy. Fotos und Kontakte werden nicht an einen Server gesendet.", 12f, DIM), lp(18))
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         row.addView(linkText("Eine Idee von autoknigge.de") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://autoknigge.de"))) })

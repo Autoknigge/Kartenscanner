@@ -10,6 +10,9 @@ val admobAppId: String =
 val admobBannerId: String =
     (project.findProperty("ADMOB_BANNER_ID") as String?)?.takeIf { it.isNotBlank() }
         ?: "ca-app-pub-7178658520690671/5511691711"
+val admobNativeId: String =
+    (project.findProperty("ADMOB_NATIVE_ID") as String?)?.takeIf { it.isNotBlank() }
+        ?: "ca-app-pub-7178658520690671/3593221376"
 val admobInterId: String =
     (project.findProperty("ADMOB_INTER_ID") as String?)?.takeIf { it.isNotBlank() }
         ?: "ca-app-pub-7178658520690671/5073899986"
@@ -44,6 +47,7 @@ android {
         manifestPlaceholders["admobAppId"] = if (testBuild) "ca-app-pub-3940256099942544~3347511713" else admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"${if (testBuild) "ca-app-pub-3940256099942544/9214589741" else admobBannerId}\"")
         buildConfigField("String", "ADMOB_INTER_ID", "\"${if (testBuild) "ca-app-pub-3940256099942544/1033173712" else admobInterId}\"")
+        buildConfigField("String", "ADMOB_NATIVE_ID", "\"${if (testBuild) "ca-app-pub-3940256099942544/2247696110" else admobNativeId}\"")
     }
 
     signingConfigs {
